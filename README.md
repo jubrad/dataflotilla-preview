@@ -6,6 +6,6 @@ Tide Chase supports solo play, two windows and direct WebRTC matches. Hidden Sho
 
 [Host a fishing series](https://github.com/jubrad/dataflotilla-site/blob/spike/regatta/SHOALS.md) · [Host a race](https://github.com/jubrad/dataflotilla-site/blob/spike/regatta/REGATTA.md)
 
-Static [branch build](https://github.com/jubrad/dataflotilla-site/tree/4187ad1). The teaching site deploys separately.
+Static [branch build](https://github.com/jubrad/dataflotilla-site/tree/b9fe28e). The teaching site deploys separately.
 
 [Site terms](license.txt) · [Third-party notices](notices.txt)
