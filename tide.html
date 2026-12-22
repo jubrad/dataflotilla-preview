@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://0.peerjs.com; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>Tide Chase · Skiff</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTMiIGZpbGw9IiMxOTQ4M2YiLz4KICA8ZyBmaWxsPSIjZjZiMzY5Ij4KICAgIDxwYXRoIGQ9Ik0yMyA2djE5SDEzWk0yNSAxMmw5IDEzaC05WiIvPgogICAgPHBhdGggZD0iTTkgMTZ2MTFIM1pNMTAuNSAyMWwzIDZoLTNaIi8+CiAgICA8cGF0aCBkPSJNMzcuNSAxNnYxMWgtNFpNMzkgMjFsNiA2aC02WiIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjZmFmNmVkIiBkPSJNMTIgMjhoMjRsLTUgNkgxN1pNMiAyOWg4bDMgNEg1Wk0zOCAyOWg4bC0zIDRoLThaIi8+CiAgPHBhdGggZD0iTTE3IDM5aDE0TTYgMzdoNk0zNiAzN2g2IiBzdHJva2U9IiM4Y2RhYzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
-<link rel="stylesheet" href="./tide.css?v=20a20b839bd0d631">
-<script defer src="./tide.js?v=22ab462c738ce0d6"></script>
+<link rel="stylesheet" href="./tide.css?v=a7cec16376edd9c3">
+<script defer src="./tide.js?v=82b299a6f36f45aa"></script>
 <script defer src="./shell.js?v=25a119bba3eb64ec"></script>
 </head>
 <body>
@@ -60,15 +60,32 @@
 <dialog id="pair"><form method="dialog"><button class="x" aria-label="Close">×</button></form>
 <small>Multiplayer · Direct connection</small><h2>Play a friend</h2>
 <div id="choices">
-<p>Host a match as the <b id="choice"></b>. Your friend takes the other side. Keep both windows visible while playing.</p>
-<button id="second">Open a second window</button>
-<p>For another device on the same network, share a private link. Your friend sends back a reply code. Only share these with someone you trust.</p>
-<button id="offer">Create a link</button>
+<button id="nearby" hidden></button>
+<p>Host as the <b id="choice"></b>. Your friend plays the other side.</p>
+<button id="hostRoom">Create room</button>
+<form id="joinRoom">
+<label for="roomInput">Have a room code?</label>
+<div class="joinRow"><input id="roomInput" placeholder="ABCD EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required><button>Join room</button></div>
+</form>
+<p class="fine">Rooms use PeerJS and Google STUN to find a direct connection. Your friend may see your network address. Only play with someone you trust.</p>
+<div class="alternatives"><button id="second">Open a second window</button><button id="offer">Manual pairing</button></div>
+</div>
+<div id="waiting" hidden>
+<p>Scan this code on another device or share the link with a friend.</p>
+<div class="ticket"><canvas id="qr" aria-label="Scan to join this room"></canvas>
+<div><small>Room code</small><strong id="roomNumber"></strong><button id="copyRoom">Copy link</button> <button id="shareRoom" hidden>Share</button></div></div>
+<input id="roomLink" aria-label="Invite link" readonly hidden>
+<p class="fine">Your friend can also type the code in Play a friend. Keep this tab open. The first player to join takes the other side.</p>
+</div>
+<div id="invited" hidden>
+<p>Join room <b id="invitation"></b> to start playing. You’ll connect directly with your friend.</p>
+<button id="acceptRoom">Join match</button>
+<p class="fine">PeerJS and Google STUN help set up the match. Your friend may see your network address. Only join someone you trust.</p>
 </div>
 <div id="joiner" hidden><p>You’ve been invited to a direct match. Joining connects your browser to the host and may share network information. Join only someone you trust.</p><button id="answer">Join match</button></div>
 <div id="exchange" hidden><label id="instructions" for="code"></label><textarea readonly id="code"></textarea><button id="copy">Copy</button>
 <div id="finish"><label for="reply">Paste their reply</label><textarea placeholder="Reply code" id="reply"></textarea><button id="connect">Connect</button></div></div>
 <p role="status" id="message"></p>
-<p class="fine">Direct WebRTC works best on the same Wi-Fi. No relay or account. A firewall, VPN or isolated network may block the connection.</p>
+<button id="backRoom" hidden>Back to multiplayer</button>
 </dialog>
 </body></html>
