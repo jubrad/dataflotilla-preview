@@ -1,7 +1,11 @@
-# Windward · Dataflotilla preview
+# Dataflotilla game previews
 
-[Open the race](https://jubrad.github.io/dataflotilla-preview/)
+[Hidden Shoals](https://jubrad.github.io/dataflotilla-preview/shoals.html) · [Windward](https://jubrad.github.io/dataflotilla-preview/)
 
-Static build of [the regatta branch](https://github.com/jubrad/dataflotilla-site/tree/1a5bd8b). The teaching site deploys separately. Practice runs locally in your browser. For a shared race, see [the organizer guide](https://github.com/jubrad/dataflotilla-site/blob/spike/regatta/REGATTA.md). Keep invite files private.
+Hidden Shoals starts in two-player pass & play mode. Windward starts with a solo race. No S3 connection is needed until you open an invite. Keep invite files private.
+
+[Host a fishing series](https://github.com/jubrad/dataflotilla-site/blob/spike/regatta/SHOALS.md) · [Host a race](https://github.com/jubrad/dataflotilla-site/blob/spike/regatta/REGATTA.md)
+
+Static [branch build](https://github.com/jubrad/dataflotilla-site/tree/2e5fd72). The teaching site deploys separately.
 
 [Site terms](license.txt) · [Third-party notices](notices.txt)
